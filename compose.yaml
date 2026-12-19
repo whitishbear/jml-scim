@@ -1,0 +1,30 @@
+# Runs the SCIM app in Docker next to the Northwind Lab, so the lab's
+# cloudflared can publish it as https://scim.gilbertobi.com (needed only for
+# Okta or Entra ID provisioning; the Keycloak sync works on localhost).
+#
+#   docker compose up -d --build
+#
+# In Cloudflare, add the public hostname scim.gilbertobi.com -> http://scim:3002
+services:
+  scim:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      SCIM_DB: /data/scim.db
+    ports:
+      - "127.0.0.1:3002:3002"
+    volumes:
+      - scimdata:/data
+    networks:
+      lab:
+        aliases: [scim]
+
+networks:
+  lab:
+    name: northwind_default # the iam-lab Compose network (COMPOSE_PROJECT_NAME=northwind)
+    external: true
+
+volumes:
+  scimdata:

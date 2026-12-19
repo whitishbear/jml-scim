@@ -1,0 +1,23 @@
+{
+  "name": "jml-scim",
+  "version": "1.0.0",
+  "description": "Joiner, mover, leaver from an HR feed through Keycloak to a custom SCIM 2.0 server",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "plan": "node --env-file=.env src/sync/cli.js plan",
+    "apply": "node --env-file=.env src/sync/cli.js apply",
+    "welcome": "node --env-file=.env src/sync/cli.js welcome",
+    "test": "node --test --disable-warning=ExperimentalWarning"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jose": "^6.3.1"
+  }
+}
